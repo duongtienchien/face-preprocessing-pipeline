@@ -13,6 +13,7 @@ from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from models.mobilenet_model import MobileNetV2FER
+from split_utils import load_split_file, run_suffix
 
 
 # Cau hinh
@@ -172,15 +173,29 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", choices=["no_dip", "with_dip"], default="no_dip")
     parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Seed khoi tao model/thu tu batch (KHONG doi cach chia du lieu)")
+    parser.add_argument("--split-file", default=None,
+                        help="File splits.csv chia co dinh (vd chia theo nguoi)")
     args = parser.parse_args()
+
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
 
     if args.epochs < 1:
         raise ValueError("Epoch phai lon hon 0")
 
     root = NO_DIP if args.dataset == "no_dip" else WITH_DIP
-    train, val, test = split_data()
+    if args.split_file:
+        train, val, test = load_split_file(args.split_file, EMOTIONS, [NO_DIP, WITH_DIP])
+    else:
+        train, val, test = split_data()
 
-    print("Dataset:", args.dataset, "| Device:", DEVICE)
+    print("Dataset:", args.dataset, "| Device:", DEVICE,
+          "| Seed:", args.seed, "| Split:", args.split_file or "ngau nhien")
     print("Train:", len(train), "| Validation:", len(val), "| Test:", len(test))
 
     train_loader = DataLoader(EmotionDataset(train, root, True),
@@ -195,7 +210,8 @@ def main():
     optimizer = optim.Adam(model.parameters(), lr=LR)
 
     history = {k: [] for k in ["train_loss", "val_loss", "train_acc", "val_acc"]}
-    weight = f"weights/best_mobilenet_{args.dataset}.pth"
+    suffix = run_suffix(args.seed, args.split_file)
+    weight = f"weights/best_mobilenet_{args.dataset}{suffix}.pth"
     best_acc = 0
 
     os.makedirs("weights", exist_ok=True)
@@ -220,7 +236,7 @@ def main():
     print("\nBest Validation Accuracy:", best_acc)
 
     acc, f1, cm = evaluate(model, test_loader)
-    save_plots(history, cm, f"results/mobilenet_{args.dataset}")
+    save_plots(history, cm, f"results/mobilenet_{args.dataset}{suffix}")
 
     print("\nHOAN THANH")
     print("Model:", weight)

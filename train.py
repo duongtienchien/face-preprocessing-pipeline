@@ -14,6 +14,7 @@ from torchvision import transforms
 from PIL import Image
 
 from models.cnn_model import CustomCNN
+from split_utils import load_split_file, run_suffix
 
 
 # ==================== CAU HINH ====================
@@ -247,7 +248,17 @@ def main():
     parser.add_argument("--dataset", choices=["no_dip", "with_dip"],
                         default="no_dip")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Seed khoi tao model/thu tu batch (KHONG doi cach chia du lieu)")
+    parser.add_argument("--split-file", default=None,
+                        help="File splits.csv chia co dinh (vd chia theo nguoi)")
     args = parser.parse_args()
+
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
 
     if args.epochs < 1:
         raise ValueError("So epoch phai lon hon 0")
@@ -262,9 +273,15 @@ def main():
     print("Dataset:", args.dataset)
     print("Device:", DEVICE)
     print("Epochs:", args.epochs)
+    print("Seed:", args.seed, "| Split:", args.split_file or "ngau nhien")
     print("====================================")
 
-    train_files, val_files, test_files = split_dataset()
+    if args.split_file:
+        train_files, val_files, test_files = load_split_file(
+            args.split_file, EMOTIONS, [DATASET_NO_DIP, DATASET_WITH_DIP]
+        )
+    else:
+        train_files, val_files, test_files = split_dataset()
 
     print("\nSo luong du lieu:")
     print("Train:", len(train_files))
@@ -301,8 +318,9 @@ def main():
 
     os.makedirs("weights", exist_ok=True)
 
-    weight_path = f"weights/best_custom_cnn_{args.dataset}.pth"
-    result_folder = f"results/custom_cnn_{args.dataset}"
+    suffix = run_suffix(args.seed, args.split_file)
+    weight_path = f"weights/best_custom_cnn_{args.dataset}{suffix}.pth"
+    result_folder = f"results/custom_cnn_{args.dataset}{suffix}"
 
     best_val_acc = 0
 

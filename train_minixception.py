@@ -15,6 +15,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.metrics import classification_report, confusion_matrix
 
 from models.minixception_model import MiniXception
+from split_utils import load_split_file, run_suffix
 
 
 # ==================== CAU HINH ====================
@@ -80,7 +81,7 @@ def get_data(path):
 
 # ==================== CHIA DU LIEU ====================
 
-def split_data(data):
+def split_data(data, dataset_path):
     train, val, test = [], [], []
 
     for label, emotion in enumerate(CLASSES):
@@ -101,7 +102,8 @@ def split_data(data):
         a = int(len(files) * 0.7)
         b = a + int(len(files) * 0.15)
 
-        folder = os.path.join(NO_DIP, emotion)
+        # SUA LOI: truoc day luon dung NO_DIP -> ban "with_dip" thuc ra van train tren anh no_dip
+        folder = os.path.join(dataset_path, emotion)
 
         train += [
             (os.path.join(folder, f), label)
@@ -281,6 +283,10 @@ def main():
     )
 
     parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Seed khoi tao model/thu tu batch (KHONG doi cach chia du lieu)")
+    parser.add_argument("--split-file", default=None,
+                        help="File splits.csv chia co dinh (vd chia theo nguoi)")
 
     args = parser.parse_args()
 
@@ -288,18 +294,19 @@ def main():
         raise ValueError("So epoch phai lon hon 0")
 
     # Co dinh random
-    random.seed(42)
-    np.random.seed(42)
-    torch.manual_seed(42)
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
 
     if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(42)
+        torch.cuda.manual_seed_all(args.seed)
 
     # Chon duong dan dataset
     dataset_path = NO_DIP if args.dataset == "no_dip" else WITH_DIP
 
+    suffix = run_suffix(args.seed, args.split_file)
     result_folder = os.path.join(
-        "results", "minixception_" + args.dataset
+        "results", "minixception_" + args.dataset + suffix
     )
 
     os.makedirs("weights", exist_ok=True)
@@ -307,12 +314,20 @@ def main():
 
     # Doc va chia du lieu
     data = get_data(dataset_path)
-    train_data, val_data, test_data = split_data(data)
+    if args.split_file:
+        rows = load_split_file(args.split_file, CLASSES, [NO_DIP, WITH_DIP])
+        train_data, val_data, test_data = [
+            [(os.path.join(dataset_path, e, f), lbl) for e, f, lbl in part]
+            for part in rows
+        ]
+    else:
+        train_data, val_data, test_data = split_data(data, dataset_path)
 
     print("====================================")
     print("HUAN LUYEN MINI-XCEPTION")
     print("Dataset:", args.dataset)
     print("Device:", DEVICE)
+    print("Seed:", args.seed, "| Split:", args.split_file or "ngau nhien")
     print("====================================")
 
     print("\nSo luong du lieu:")
@@ -377,7 +392,7 @@ def main():
     val_acc_history = []
 
     weight_path = os.path.join(
-        "weights", f"best_minixception_{args.dataset}.pth"
+        "weights", f"best_minixception_{args.dataset}{suffix}.pth"
     )
 
     # Huan luyen

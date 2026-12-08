@@ -16,3 +16,6 @@ dataset_raw/
 dataset_no_dip/
 dataset_with_dip/
 *.zip
+# Kết quả nhận diện realtime
+screenshots/
+logs/

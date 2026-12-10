@@ -80,10 +80,16 @@ Số ảnh bị loại **không đều giữa các nhãn** (cần lưu ý khi x�
 
 ### 3. Hiệu quả của DIP lên mô hình CNN (Ní 1 cập nhật)
 
-| Tập huấn luyện | Model | Accuracy | Macro-F1 |
-| :--- | :--- | :---: | :---: |
-| `dataset_no_dip` | _TBD_ | _TBD_ | _TBD_ |
-| `dataset_with_dip` | _TBD_ | _TBD_ | _TBD_ |
+Trung bình ± độ lệch chuẩn qua 3 seed, 15 epoch, đơn vị %. Chi tiết: `results_summary/summary.md`, từng lần chạy: `results_summary/runs.csv`.
+
+| Model | Accuracy không DIP | Accuracy có DIP | Macro-F1 không DIP | Macro-F1 có DIP |
+| :--- | :---: | :---: | :---: | :---: |
+| Custom CNN | 77.75 ± 3.45 | 77.67 ± 3.40 | 76.95 ± 3.76 | 77.41 ± 3.16 |
+| MobileNetV2 | 87.86 ± 1.35 | 88.27 ± 0.98 | 87.64 ± 1.44 | 88.04 ± 0.97 |
+| Mini-Xception | 75.73 ± 1.06 | 76.13 ± 3.35 | 74.92 ± 1.42 | 75.64 ± 2.88 |
+
+> Chênh lệch có/không DIP (≤ 0.7 điểm) còn nhỏ hơn độ lệch chuẩn giữa các seed, nên **chưa đủ bằng chứng** kết luận DIP giúp CNN tốt hơn.
+> Bảng trên đang dùng cách chia **ngẫu nhiên**; cần chạy lại với cách chia theo người (`make_splits.py` + `run_all.py --split-file splits.csv`) để tránh cùng một người nằm ở cả train và test.
 
 ---
 
@@ -95,13 +101,15 @@ face-preprocessing-pipeline/
 ├── evaluate_metrics.py    # [Ní 2] Đo chỉ số RMS Contrast và Laplacian Variance
 ├── cleaning_report.txt    # [Ní 2] Log chi tiết các mẫu dữ liệu lỗi bị loại bỏ
 │
-├── models/                # [Ní 1] Định nghĩa các kiến trúc CNN
-│   └── cnn_model.py
-├── train.py               # [Ní 1] Huấn luyện, kiểm thử và vẽ đồ thị
-├── weights/               # [Ní 1] Chứa file trọng số mô hình tốt nhất (.pt / .onnx)
+├── models/                # [Ní 1] Kiến trúc CNN: cnn_model.py, mobilenet_model.py, minixception_model.py
+├── train.py, train_mobilenet.py, train_minixception.py   # [Ní 1] Huấn luyện từng model
+├── run_all.py             # [Ní 1] Chạy toàn bộ thực nghiệm nhiều seed, tổng hợp kết quả
+├── make_splits.py, split_utils.py   # [Ní 1] Chia train/val/test theo người
+├── weights/               # [Ní 1] 6 file trọng số tốt nhất (.pth): 3 model × có/không DIP
+├── results/, results_summary/       # [Ní 1] Báo cáo, biểu đồ, bảng tổng hợp
 │
-├── app.py                 # [Ní 3] Ứng dụng đọc webcam realtime hiển thị kết quả
-├── docs/                  # [Ní 3] Slide báo cáo và tài liệu kỹ thuật
+├── inference.py           # [Ní 3] Nạp model + dự đoán trên 1 khuôn mặt
+├── app.py                 # [Ní 3] Ứng dụng webcam realtime hiển thị kết quả
 │
 ├── requirements.txt       # Danh sách thư viện phụ thuộc
 └── .gitignore
@@ -169,3 +177,16 @@ python preprocess.py
 ```bash
 python evaluate_metrics.py
 ```
+
+### 5. Chạy ứng dụng nhận diện cảm xúc qua webcam
+
+```bash
+python app.py
+```
+
+| Phím | Chức năng |
+| :---: | :--- |
+| `1` / `2` / `3` | Đổi model: Custom CNN / MobileNetV2 / Mini-Xception |
+| `D` | Bật / tắt tiền xử lý DIP (tự nạp trọng số tương ứng) |
+| `S` | Lưu kết quả nhận diện hiện tại |
+| `Q` / `Esc` | Thoát |

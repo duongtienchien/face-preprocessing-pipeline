@@ -1,22 +1,22 @@
 # Ket qua thuc nghiem DIP vs khong DIP
 
-- Epochs: 15 | Cach chia: random | Don vi: %, dang trung binh ± do lech chuan qua cac seed
+- Epochs: 15 | Cach chia: splits.csv | Don vi: %, dang trung binh ± do lech chuan qua cac seed
 
 
 ## Accuracy
 
 | Model | So seed | Khong DIP | Co DIP | Chenh lech (Co - Khong) |
 |---|---|---|---|---|
-| Custom CNN | 3 | 77.75 ± 3.45 | 77.67 ± 3.40 | -0.08 ± 6.70 |
-| MobileNetV2 | 3 | 87.86 ± 1.35 | 88.27 ± 0.98 | +0.40 ± 2.29 |
-| Mini-Xception | 3 | 75.73 ± 1.06 | 76.13 ± 3.35 | +0.41 ± 3.73 |
+| Custom CNN | 3 | 81.63 ± 1.66 | 78.64 ± 2.32 | -2.99 ± 2.38 |
+| MobileNetV2 | 3 | 88.36 ± 2.02 | 87.45 ± 2.75 | -0.91 ± 0.76 |
+| Mini-Xception | 3 | 78.39 ± 2.96 | 75.89 ± 2.26 | -2.50 ± 1.32 |
 
 ## Macro-F1
 
 | Model | So seed | Khong DIP | Co DIP | Chenh lech (Co - Khong) |
 |---|---|---|---|---|
-| Custom CNN | 3 | 76.95 ± 3.76 | 77.41 ± 3.16 | +0.45 ± 6.78 |
-| MobileNetV2 | 3 | 87.64 ± 1.44 | 88.04 ± 0.97 | +0.40 ± 2.35 |
-| Mini-Xception | 3 | 74.92 ± 1.42 | 75.64 ± 2.88 | +0.72 ± 3.64 |
+| Custom CNN | 3 | 80.66 ± 2.59 | 77.85 ± 1.88 | -2.81 ± 2.89 |
+| MobileNetV2 | 3 | 88.19 ± 2.15 | 87.19 ± 2.90 | -1.00 ± 0.78 |
+| Mini-Xception | 3 | 77.58 ± 3.26 | 75.02 ± 2.57 | -2.56 ± 0.78 |
 
 Ghi chu: neu |chenh lech| nho hon do lech chuan thi chua du bang chung ket luan DIP tot hon.

@@ -1,0 +1,75 @@
+====================================
+HUAN LUYEN MINI-XCEPTION
+Dataset: with_dip
+Device: cuda
+Seed: 43 | Split: splits.csv
+====================================
+
+So luong du lieu:
+Train: 1888
+Validation: 408
+Test: 401
+
+SO LUONG ANH THEO TUNG LOP:
+angry: Total=388 | Train=270 | Val=61 | Test=57
+disgust: Total=396 | Train=277 | Val=59 | Test=60
+fear: Total=384 | Train=269 | Val=58 | Test=57
+happy: Total=397 | Train=280 | Val=58 | Test=59
+neutral: Total=388 | Train=269 | Val=60 | Test=59
+sad: Total=378 | Train=268 | Val=58 | Test=52
+surprise: Total=366 | Train=255 | Val=54 | Test=57
+Epoch 1/15 | Train Loss: 1.9849 | Train Acc: 17.53% | Val Loss: 1.8750 | Val Acc: 30.88%
+Da luu mo hinh tot nhat!
+Epoch 2/15 | Train Loss: 1.8228 | Train Acc: 26.64% | Val Loss: 1.6808 | Val Acc: 35.78%
+Da luu mo hinh tot nhat!
+Epoch 3/15 | Train Loss: 1.6766 | Train Acc: 34.90% | Val Loss: 1.5064 | Val Acc: 45.34%
+Da luu mo hinh tot nhat!
+Epoch 4/15 | Train Loss: 1.5211 | Train Acc: 41.95% | Val Loss: 1.3845 | Val Acc: 47.79%
+Da luu mo hinh tot nhat!
+Epoch 5/15 | Train Loss: 1.3764 | Train Acc: 48.99% | Val Loss: 1.3111 | Val Acc: 50.00%
+Da luu mo hinh tot nhat!
+Epoch 6/15 | Train Loss: 1.2421 | Train Acc: 54.82% | Val Loss: 1.1451 | Val Acc: 58.58%
+Da luu mo hinh tot nhat!
+Epoch 7/15 | Train Loss: 1.0850 | Train Acc: 61.71% | Val Loss: 1.0610 | Val Acc: 60.78%
+Da luu mo hinh tot nhat!
+Epoch 8/15 | Train Loss: 1.0000 | Train Acc: 63.72% | Val Loss: 0.9834 | Val Acc: 61.03%
+Da luu mo hinh tot nhat!
+Epoch 9/15 | Train Loss: 0.8788 | Train Acc: 69.92% | Val Loss: 0.8764 | Val Acc: 71.32%
+Da luu mo hinh tot nhat!
+Epoch 10/15 | Train Loss: 0.7771 | Train Acc: 73.31% | Val Loss: 0.8207 | Val Acc: 72.55%
+Da luu mo hinh tot nhat!
+Epoch 11/15 | Train Loss: 0.6729 | Train Acc: 77.54% | Val Loss: 0.7601 | Val Acc: 73.77%
+Da luu mo hinh tot nhat!
+Epoch 12/15 | Train Loss: 0.5883 | Train Acc: 80.67% | Val Loss: 0.7451 | Val Acc: 74.75%
+Da luu mo hinh tot nhat!
+Epoch 13/15 | Train Loss: 0.5145 | Train Acc: 83.63% | Val Loss: 0.6765 | Val Acc: 76.96%
+Da luu mo hinh tot nhat!
+Epoch 14/15 | Train Loss: 0.4652 | Train Acc: 86.33% | Val Loss: 0.6838 | Val Acc: 76.23%
+Epoch 15/15 | Train Loss: 0.3997 | Train Acc: 87.98% | Val Loss: 0.6851 | Val Acc: 79.66%
+Da luu mo hinh tot nhat!
+
+Best Validation Accuracy: 79.66%
+
+========== KET QUA TEST ==========
+Test Accuracy: 78.30%
+Test Macro F1: 77.98%
+              precision    recall  f1-score   support
+
+       angry     0.9474    0.6316    0.7579        57
+     disgust     0.9375    0.7500    0.8333        60
+        fear     0.6111    0.5789    0.5946        57
+       happy     0.8429    1.0000    0.9147        59
+     neutral     0.9167    0.7458    0.8224        59
+         sad     0.6719    0.8269    0.7414        52
+    surprise     0.6835    0.9474    0.7941        57
+
+    accuracy                         0.7830       401
+   macro avg     0.8016    0.7829    0.7798       401
+weighted avg     0.8050    0.7830    0.7815       401
+
+
+========== HOAN THANH ==========
+Model: weights\best_minixception_with_dip_subj_s43.pth
+Test Accuracy: 0.7830423940149626
+Test Macro F1: 0.7797826015551833
+Ket qua: results\minixception_with_dip_subj_s43

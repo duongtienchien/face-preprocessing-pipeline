@@ -1,0 +1,50 @@
+Dataset: with_dip | Device: cuda | Seed: 42 | Split: splits.csv
+Train: 1888 | Validation: 408 | Test: 401
+Epoch 1/15 | Train Loss: 1.8483 | Train Acc: 0.2537 | Val Loss: 1.6206 | Val Acc: 0.4755
+Da luu mo hinh tot nhat!
+Epoch 2/15 | Train Loss: 1.3514 | Train Acc: 0.5392 | Val Loss: 1.0251 | Val Acc: 0.7059
+Da luu mo hinh tot nhat!
+Epoch 3/15 | Train Loss: 0.8720 | Train Acc: 0.7076 | Val Loss: 0.6874 | Val Acc: 0.7745
+Da luu mo hinh tot nhat!
+Epoch 4/15 | Train Loss: 0.5943 | Train Acc: 0.8093 | Val Loss: 0.5537 | Val Acc: 0.8235
+Da luu mo hinh tot nhat!
+Epoch 5/15 | Train Loss: 0.4144 | Train Acc: 0.8686 | Val Loss: 0.5237 | Val Acc: 0.8186
+Epoch 6/15 | Train Loss: 0.3202 | Train Acc: 0.8994 | Val Loss: 0.4528 | Val Acc: 0.8603
+Da luu mo hinh tot nhat!
+Epoch 7/15 | Train Loss: 0.2525 | Train Acc: 0.9195 | Val Loss: 0.4577 | Val Acc: 0.8480
+Epoch 8/15 | Train Loss: 0.1806 | Train Acc: 0.9449 | Val Loss: 0.4331 | Val Acc: 0.8627
+Da luu mo hinh tot nhat!
+Epoch 9/15 | Train Loss: 0.1545 | Train Acc: 0.9529 | Val Loss: 0.4283 | Val Acc: 0.8652
+Da luu mo hinh tot nhat!
+Epoch 10/15 | Train Loss: 0.1192 | Train Acc: 0.9688 | Val Loss: 0.4077 | Val Acc: 0.8750
+Da luu mo hinh tot nhat!
+Epoch 11/15 | Train Loss: 0.1210 | Train Acc: 0.9624 | Val Loss: 0.4709 | Val Acc: 0.8603
+Epoch 12/15 | Train Loss: 0.0883 | Train Acc: 0.9735 | Val Loss: 0.5058 | Val Acc: 0.8554
+Epoch 13/15 | Train Loss: 0.0625 | Train Acc: 0.9846 | Val Loss: 0.4322 | Val Acc: 0.8897
+Da luu mo hinh tot nhat!
+Epoch 14/15 | Train Loss: 0.0691 | Train Acc: 0.9809 | Val Loss: 0.4415 | Val Acc: 0.8750
+Epoch 15/15 | Train Loss: 0.0503 | Train Acc: 0.9862 | Val Loss: 0.4399 | Val Acc: 0.8775
+
+Best Validation Accuracy: 0.8897058823529411
+
+Accuracy: 0.8878
+Macro F1: 0.886
+              precision    recall  f1-score   support
+
+       angry       1.00      0.81      0.89        57
+     disgust       0.88      0.87      0.87        60
+        fear       0.85      0.77      0.81        57
+       happy       0.97      0.98      0.97        59
+     neutral       0.86      0.97      0.91        59
+         sad       0.85      0.85      0.85        52
+    surprise       0.83      0.96      0.89        57
+
+    accuracy                           0.89       401
+   macro avg       0.89      0.89      0.89       401
+weighted avg       0.89      0.89      0.89       401
+
+
+HOAN THANH
+Model: weights/best_mobilenet_with_dip_subj.pth
+Test Accuracy: 0.8877805486284289
+Test Macro F1: 0.8859636597254325

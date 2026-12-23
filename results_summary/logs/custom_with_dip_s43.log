@@ -1,0 +1,100 @@
+====================================
+HUAN LUYEN CUSTOM CNN
+Dataset: with_dip
+Device: cuda
+Epochs: 15
+Seed: 43 | Split: splits.csv
+====================================
+
+So luong du lieu:
+Train: 1888
+Validation: 408
+Test: 401
+
+Epoch [1/15]
+Train Loss: 1.8871 | Train Acc: 0.2336
+Val Loss:   1.7885 | Val Acc:   0.3064
+Da luu mo hinh tot nhat!
+
+Epoch [2/15]
+Train Loss: 1.5691 | Train Acc: 0.4057
+Val Loss:   1.4728 | Val Acc:   0.4412
+Da luu mo hinh tot nhat!
+
+Epoch [3/15]
+Train Loss: 1.2254 | Train Acc: 0.5408
+Val Loss:   1.7821 | Val Acc:   0.4412
+
+Epoch [4/15]
+Train Loss: 1.0269 | Train Acc: 0.6282
+Val Loss:   1.1916 | Val Acc:   0.5662
+Da luu mo hinh tot nhat!
+
+Epoch [5/15]
+Train Loss: 0.8900 | Train Acc: 0.6743
+Val Loss:   2.2156 | Val Acc:   0.3701
+
+Epoch [6/15]
+Train Loss: 0.7550 | Train Acc: 0.7325
+Val Loss:   2.6223 | Val Acc:   0.3627
+
+Epoch [7/15]
+Train Loss: 0.7080 | Train Acc: 0.7495
+Val Loss:   0.8774 | Val Acc:   0.6814
+Da luu mo hinh tot nhat!
+
+Epoch [8/15]
+Train Loss: 0.6156 | Train Acc: 0.7918
+Val Loss:   1.0541 | Val Acc:   0.6275
+
+Epoch [9/15]
+Train Loss: 0.5704 | Train Acc: 0.8008
+Val Loss:   1.8938 | Val Acc:   0.5000
+
+Epoch [10/15]
+Train Loss: 0.5325 | Train Acc: 0.8093
+Val Loss:   1.3831 | Val Acc:   0.4951
+
+Epoch [11/15]
+Train Loss: 0.4926 | Train Acc: 0.8310
+Val Loss:   0.7499 | Val Acc:   0.7377
+Da luu mo hinh tot nhat!
+
+Epoch [12/15]
+Train Loss: 0.4472 | Train Acc: 0.8464
+Val Loss:   0.7729 | Val Acc:   0.6887
+
+Epoch [13/15]
+Train Loss: 0.4006 | Train Acc: 0.8570
+Val Loss:   1.1140 | Val Acc:   0.6029
+
+Epoch [14/15]
+Train Loss: 0.3965 | Train Acc: 0.8644
+Val Loss:   0.8957 | Val Acc:   0.7181
+
+Epoch [15/15]
+Train Loss: 0.3306 | Train Acc: 0.8888
+Val Loss:   0.6790 | Val Acc:   0.8015
+Da luu mo hinh tot nhat!
+
+Best Validation Accuracy: 0.8014705882352942
+
+========== KET QUA TEST ==========
+Accuracy : 0.7930
+Macro F1 : 0.7868
+
+Chi tiet tung lop:
+angry      Precision: 0.9688 Recall: 0.5439 F1: 0.6966
+disgust    Precision: 0.9600 Recall: 0.8000 F1: 0.8727
+fear       Precision: 0.5517 Recall: 0.5614 F1: 0.5565
+happy      Precision: 0.8871 Recall: 0.9322 F1: 0.9091
+neutral    Precision: 0.7108 Recall: 1.0000 F1: 0.8310
+sad        Precision: 0.9231 Recall: 0.6923 F1: 0.7912
+surprise   Precision: 0.7403 Recall: 1.0000 F1: 0.8507
+
+Da luu bieu do tai: results/custom_cnn_with_dip_subj_s43
+
+========== HOAN THANH ==========
+Model: weights/best_custom_cnn_with_dip_subj_s43.pth
+Test Accuracy: 0.7930174563591023
+Test Macro F1: 0.7868443013986041
